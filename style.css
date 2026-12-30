@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.game {
+    background: #1e293b;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #0008;
+}
+
+h1 {
+    color: #38bdf8;
+    font-size: 40px;
+}
+
+.subtitle {
+    margin: 10px 0 25px;
+    color: #cbd5e1;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 90px);
+    gap: 10px;
+}
+
+.cell {
+    height: 90px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    background: #334155;
+    border: 2px solid #475569;
+    border-radius: 12px;
+}
+
+.cell:hover {
+    border-color: #38bdf8;
+}
+
+.cell input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cell label {
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.cell label[for^="x"] {
+    color: #38bdf8;
+}
+
+.cell label[for^="o"] {
+    color: #fb7185;
+}
+
+/* Display selected symbol */
+
+.cell:has(input:checked) label {
+    display: none;
+}
+
+.cell input:checked+label {
+    display: grid;
+    place-items: center;
+
+    position: absolute;
+    inset: 0;
+
+    font-size: 55px;
+    background: #334155;
+    border-radius: 10px;
+}
+
+/* Game status */
+
+.status {
+    margin: 25px 0;
+    min-height: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.xwin,
+.owin,
+.draw {
+    display: none;
+}
+
+/* Player X winning conditions */
+
+.game:is( :has(#x1:checked):has(#x2:checked):has(#x3:checked),
+    :has(#x4:checked):has(#x5:checked):has(#x6:checked),
+    :has(#x7:checked):has(#x8:checked):has(#x9:checked),
+    :has(#x1:checked):has(#x4:checked):has(#x7:checked),
+    :has(#x2:checked):has(#x5:checked):has(#x8:checked),
+    :has(#x3:checked):has(#x6:checked):has(#x9:checked),
+    :has(#x1:checked):has(#x5:checked):has(#x9:checked),
+    :has(#x3:checked):has(#x5:checked):has(#x7:checked)) .xwin {
+    display: block;
+    color: #38bdf8;
+}
+
+/* Player O winning conditions */
+
+.game:is( :has(#o1:checked):has(#o2:checked):has(#o3:checked),
+    :has(#o4:checked):has(#o5:checked):has(#o6:checked),
+    :has(#o7:checked):has(#o8:checked):has(#o9:checked),
+    :has(#o1:checked):has(#o4:checked):has(#o7:checked),
+    :has(#o2:checked):has(#o5:checked):has(#o8:checked),
+    :has(#o3:checked):has(#o6:checked):has(#o9:checked),
+    :has(#o1:checked):has(#o5:checked):has(#o9:checked),
+    :has(#o3:checked):has(#o5:checked):has(#o7:checked)) .owin {
+    display: block;
+    color: #fb7185;
+}
+
+/* Hide progress message when someone wins */
+
+.game:has(.xwin:not(:placeholder-shown)) {
+    isolation: isolate;
+}
+
+.game:is( :has(#x1:checked):has(#x2:checked):has(#x3:checked),
+    :has(#x4:checked):has(#x5:checked):has(#x6:checked),
+    :has(#x7:checked):has(#x8:checked):has(#x9:checked),
+    :has(#x1:checked):has(#x4:checked):has(#x7:checked),
+    :has(#x2:checked):has(#x5:checked):has(#x8:checked),
+    :has(#x3:checked):has(#x6:checked):has(#x9:checked),
+    :has(#x1:checked):has(#x5:checked):has(#x9:checked),
+    :has(#x3:checked):has(#x5:checked):has(#x7:checked),
+    :has(#o1:checked):has(#o2:checked):has(#o3:checked),
+    :has(#o4:checked):has(#o5:checked):has(#o6:checked),
+    :has(#o7:checked):has(#o8:checked):has(#o9:checked),
+    :has(#o1:checked):has(#o4:checked):has(#o7:checked),
+    :has(#o2:checked):has(#o5:checked):has(#o8:checked),
+    :has(#o3:checked):has(#o6:checked):has(#o9:checked),
+    :has(#o1:checked):has(#o5:checked):has(#o9:checked),
+    :has(#o3:checked):has(#o5:checked):has(#o7:checked)) .playing {
+    display: none;
+}
+
+/* Draw condition */
+
+.game:has(#x1:checked, #o1:checked):has(#x2:checked, #o2:checked):has(#x3:checked, #o3:checked):has(#x4:checked, #o4:checked):has(#x5:checked, #o5:checked):has(#x6:checked, #o6:checked):has(#x7:checked, #o7:checked):has(#x8:checked, #o8:checked):has(#x9:checked, #o9:checked):not(:has(.xwin:not([hidden]))) {
+    --board-full: 1;
+}
+
+/* Restart button */
+
+button {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.08);
+}
+
+.instructions {
+    margin-top: 20px;
+    color: #cbd5e1;
+    font-size: 14px;
+    max-width: 300px;
+}
+
+@media (max-width: 400px) {
+    .game {
+        padding: 20px;
+    }
+
+    .board {
+        grid-template-columns: repeat(3, 75px);
+    }
+
+    .cell {
+        height: 75px;
+    }
+}
